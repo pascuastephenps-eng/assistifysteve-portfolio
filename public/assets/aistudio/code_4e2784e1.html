@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AssistifySteve — AI-Assisted Web &amp; IT Support</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Instrument+Serif:ital@1&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#c1c7ce",
+            "on-tertiary-fixed-variant": "#5f4100",
+            "surface-tint": "#38608f",
+            "inverse-primary": "#a2c9fe",
+            "error-container": "#ffdad6",
+            "primary": "#355e8d",
+            "inverse-surface": "#273140",
+            "surface-container-highest": "#d9e3f6",
+            "on-secondary-container": "#5f656b",
+            "surface-container": "#e6eeff",
+            "on-surface": "#121c2a",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#1c4876",
+            "inverse-on-surface": "#ebf1ff",
+            "tertiary-fixed-dim": "#f0bf6c",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#eff3ff",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#281900",
+            "on-secondary-fixed-variant": "#41484d",
+            "on-primary-fixed": "#001c38",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#d3e4ff",
+            "background": "#f8f9ff",
+            "tertiary": "#7a5509",
+            "on-surface-variant": "#42474f",
+            "primary-container": "#4f77a7",
+            "secondary-fixed": "#dde3ea",
+            "tertiary-container": "#956e23",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f8f9ff",
+            "surface-dim": "#d0daee",
+            "on-tertiary-container": "#fffbff",
+            "tertiary-fixed": "#ffdeab",
+            "surface-container-high": "#dfe9fc",
+            "primary-fixed-dim": "#a2c9fe",
+            "on-secondary-fixed": "#161c21",
+            "on-tertiary": "#ffffff",
+            "secondary": "#595f65",
+            "secondary-container": "#dde3ea",
+            "on-primary-container": "#fdfcff",
+            "outline-variant": "#c3c6d0",
+            "outline": "#737780",
+            "surface": "#f8f9ff",
+            "surface-variant": "#d9e3f6",
+            "error": "#ba1a1a",
+            "on-background": "#121c2a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["DM Sans"],
+            "display-lg": ["DM Sans"],
+            "headline-sm": ["DM Sans"],
+            "headline-md": ["DM Sans"],
+            "display-lg-mobile": ["DM Sans"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["DM Sans"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .wordmark-steve {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style id="theme-tokens">
+    :root { --bg: #F7F9FC; --text: #17212F; --primary: #5980B1; --ice-highlight: #DFE5EC; --surface: #FFFFFF; --border: #D8DEE7; --muted-text: #5F6B7A; --availability: #168A5B; }
+    .dark { --bg: #0A0A0A; --text: #F5F5F5; --primary: #5980B1; --ice-highlight: #DFE5EC; --surface: #141414; --border: #1F1F1F; --muted-text: #878787; --availability: #34D399; }
+  </style>
+<script crossorigin="" src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin="" src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin="" src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script crossorigin="" src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-background dark:bg-inverse-surface text-on-background dark:text-inverse-on-surface font-body-md text-body-md antialiased transition-colors duration-200 overflow-x-hidden">
+<div id="root"></div>
+<script type="text/babel">
+    const { useState, useEffect } = React;
+    const { motion, AnimatePresence } = window.Motion;
+
+    const LIGHT_LOGO = "https://lh3.googleusercontent.com/aida-public/AB6AXuCVHg7CNhFjnqYUFNhEPtLIr-oQbLwaW9LaPq6JKenbttF5V3mvb76oScSSiI1-yRH0qV8Hw8a-HleAQ22-yNBdDqDVrO7be-kBIoRTmApkj20Oreg4aco8BuCj8T7g2T9ccsmCXc1ek31_bm5fO95zYM-rUXm0JAUY27UazurtkT4TTNCYxtmizWhZhjEqrl744draBKu_QXDCFaDd6KyqAjfGirN4t6eeiuOtchCEUFknEaEdsHx_";
+    const DARK_LOGO = "https://lh3.googleusercontent.com/aida-public/AB6AXuBC1ueeVd0C65huW6qIEZXwhz-LEfoDnQw993Ydz1uB8s8O7-lADBQ4bebNCJuGOtw25N5U_WmOFhcQwuxzr3_rhWoueEtHvRqcMisCjJRwjN_JBPfp8rF30D7LRelwExP8EOS3Umfe2fjuWT-ZtILVk-3kJ9E7UWWs4IcYw6fHfzMsb7Si3fa9gla0MmH4NrU_GUqdCZ78e9A0yg1H7QuBDtVPALjtiC2n4XAHcldDnKLbQPOWo7TQ";
+
+    const TOOLS = [
+      { name: 'Zoom Workspace', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC2cPXuo8NwlvqekY5nD7Yf6z7YZiW_4HvBArtRrjIZBsPSYfGf66cJWg41bKoCT5wbGRjtJfwwvKhJCjRQ1VhrwnH_YtjSNZSA3IrWTBvG6ywYOGaJut8x_ynEAQ50L_vORgZCl158pNPPPNs-XyvdZS60OxXUuEe50dAFNCZj8W1a6ChT0v8yswpuztKrUGU53zfcVo7QO7oHqrMCrbhwHmYckX4J5gE-v7hnwbXlckJtlZqjMLHz' },
+      { name: 'Canva', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAC9vHbXyULeO9UJbNxJ_rp2wSvyZv6v7Z4X1G8OsXzmryAbD3NSoPBbjARmwoCOEHldUXjWrkirbJtqXx48OQ8Tae-wGIgXM6caGK9FNm1tPtu9AvqfJmvPW13NVC-lBqkNqzizhUfs6zVt8HzaJdJJufRWMXu9AftTB99k7pVXOlvQbfOLUnT9NszqQN7osE4vv1C3HBbOgGjmfpoAXEEHQIdEuiVFVTlMvXyjbUK1l9PtAlJVMgU' },
+      { name: 'WhatsApp', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD1xE4plFcfWg5YlFkWTn_0QYEebTBDWUlLdhqYZ39yKj5bwd6Ehm6-qTX1FcBaQ3KcZ6LHAR-Uv6xrxhNzPOZWBStzOlk29qF4qNqvz8NHgFH-DL9Kg2UMEFxG3BbUSVCc_V3u0zXg3YnKJz_uFS_sMSTUGX840rPAN4TQa-OvcHqVqt21DIn00Eo4iVead7kyAtElbKAdB6nQ15PsYDKThdKnTNGtzgvMe3xeDjRU6OyoUimgC7V4' },
+      { name: 'Viber', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCPf6WgXOL9MICCw0RxN6_h2nUi3mGIDkjXs9Wt_JjOxmr8Pa9o-jAw9dz2FAETRAYJg3CpGdwB26m7zQ-o57uXdG6NyFM3J_PesE3AGfo_IUBEt0WF56uOIVRapxbLbSZ3DOxw7Tm_t2-GeSf4Tj7yRF56cbBMAhr_WTJsKSTNwB-QkWB-6x5dUf6x45YobB2Mn01HDmEiVLw2Ct_N-nmL2QRYfNErpbgsz4zPbNW7QOIBcAc_w7xN' },
+      { name: 'Trello', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAgI3p1m5PHiQ7fKZj4FtaW5NJ33MZcWWSuOQaI0kGxZn1nCHyxU4vmuXqbujBQFCHlTbuoN94rpEnvKMMYIVPgCBNA6U4LAh5FylUfZplw6O-MaXn0Bdl1VhL7QgP-5i6bhtQK16x8Y8Hs5q1o02wqt5zXeHm7NRKpu1cw41LnH9Nya-ILk__BYzttKGZY6Kb89XtbM6Rl6744V9V93ycTkKH6-YAveQayFSv7xIM0EYPGyk8XOvhO' },
+      { name: 'Slack', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB1XfDF0FpVELoEV_BIoy6jDhMCKV2c_ex61To0In_6Bj43FPjte9Xl5Cauur0QPWmvsfMXtUSYvbr_iWcsWgC2mB29oZqDHCzgq7m4gXVrwBYhGVcMe9_2BwKuzENyw5LHaPj9xZhdkewVbrFST14B-juxgruWu5rPGwGrhNE6W-8frHIKpOcQf7yQTnaeAiQbGD-K8aOEJiEC8ouRfDW14qI2bIF1-oQRILrGBtDXD5CSPc0UOJIQ' },
+      { name: 'Perplexity', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBRpNe-1JfygmjleOcgrQBT1PLwpWIbg-crkFz1E9firzsMfZGjNJmzkAmgfMo0xFRPwBRt29iMg5jaM2nOtJa1Hr9TqB6el0ynormWCGdFad9AkWsrxyo-AhtO8w_Lmyy5dPBu4BR-opEY3ZYNlIOovZFvAKQAPAMwmi_RNqbP8dioiSQqo4XEo9uxGvxfS1iQ9Ene2oLMGsBmbA38R2AZuLFcKpIHF7BlUM2KG8wbD-0PdqdV9LH0' },
+      { name: 'Notion', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCK0QBWKoZq6adcyyLcv5Feahct1SVu1jcPlGviT1LvL9RKZRt2STXTueL6aBSmuAB8LVOHKxdQkXfls6IBj2pc3JFa_DyM8VasY1sL2RG_fSUAnGxksgzeD5ym2dB1DLOsC5kAhia-OKrOO4nyZXmuF_55tGyFkh-RIgybKAiThxvUk2Q9td3qjYUWVQhr3zUXs6U10KdbJgHSv3dfR5iV_dZSZppyyb006kHuPTE-T4LxeGRHskAn' },
+      { name: 'Monday.com', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDfm7NtIvW0KjGj4CJOtSvnLsiOSOs6u78-bP5TTztWQLUwUueV-vlsCM9KDvfczVYN55atE-OmdJ3VPqovCS_U8-UBzwWdZlDrs-sMbXDlrWUnZswOSyPHWg07bmPybkq0Sj5e8Iu7LC_vK4KM-8evLpMTl5Z1ZLCIwThEvkPZj2bWrY-3aveoFOGAwkRsOMZtdXSPhdr0PSkzptreeJyUAoHObyn83UKqI68UEy3269ueHVCohxXZ' },
+      { name: 'Microsoft Teams', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB5b0Kfue_oFB3EVGoiGrwwYsEVxFV_5d7eCYbdT_9wuOfEv88Y1mCC5Pcv4CywbNrXuWYIy13JBTEjlpvezXWDKT1kqeaXg02GkItOtiRYJx8tp0vug8ZOUlNLruykk2S1DZ9tQOqF9__viMLQIFxZmrmj0J5sbY-GayAt-W2GBQXQGUSmVro3xhz10hIng5RwVxbMhaXaXKHZedrh7Wm4U1mZJaBmaUJ9m3rh6gqKHjTnEk7MoT5U' },
+      { name: 'Microsoft Loop', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCWqjrmnBPdxee1xYj7Z8q5si7_9RVVOlKP-hbnhAioS0rYxQr4tVJVL1h9Xlw0ZPuM-6nt8pWbfIBu7L3dmi8iiAFTUuy1Tz-PC3EM5kwZcfw62pB9X4giX0ppB5veL5VQU4kEZjHY-Xn9_MxcZgypNNS2OcmbUa6YUE2PccwVOcAT_kzaCpkefP6wOxS9sK6tKgLsEtqJbCnmBkWU5UfAExBlvS-GEBGc2NlDIgWBFApeGYTFEyg4' },
+      { name: 'Microsoft Copilot', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAT0oBtp4VOvGiWCYI7VwKGZO-yY9Woyd6uTbm1Mw_6Md4SgSaaXS6SIshF6MlUz1T7jzK5zavjbAmClZWDD713PejlBsgvZvEk-ST_x3I9iyPfhL3g87FtGj8DytjA2SqdGHmHuTb2TyNaUUWoQ1E8juV6zAkWJZ1owSXmMlbf60gxh8y2OHcFXlx6E2kmyLdlbuoC44VMrYuO3QOleCou_hAhj2Qs2YRKeDoqsc9Un1H9Lb8Y3aqe' },
+      { name: 'Microsoft 365', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCNGhZ0yIaoO_uNzKX7TOjwcRw0MEZL4Cu8GjpSPgNfWcxOrnHoCPUrp1l20J_XsQcYo8tux65aCtC1zJXeuhRLMUHXhHQdLZdqNcSY4dfmGizMJvStxsj3QUg58fEYIr4GVK300k_EuqQd9iU2qdImcV3JZ7fT5PQ1nAFNvQqakXQPnLnf0BR-WftZedd8huJupdVuvHGWWlRtG4wnXTUfUdqWDFtS7eskXNV9r0R7PuIVE_egzqec' },
+      { name: 'Lovable', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDRwD-WWo9V3tpBS8tO2ptizpRECkccRueFfVI1K7Zv7Fq-X62Q2x6RdweymCznlD8MrIwK3Wwx5S35eOfMoGjSIhK9CpB4s69CMgLA08BOCiZXjFFE_zfQcFqobUmaEdExbcFffUf8vlOwz1jFLjrs69W_stvA1OllrgVS_QYCPEkRqV1PS0TaqcEMa08lw86oP-1PCeoTzsFv64MSTPwKofvDrf8n8FrbTuOuSmC4kr-pg8u-mZcx' },
+      { name: 'Google Workspace', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCaM0oo5rHI59fIcKNoEWXfXniYQL2SBYnd8-fBhR4M0EMMLewB_s_T6FYr4-8LmnSlzk38E7aB3qZFO8TwidOUMdlel0c3d8m1DXs-eBNN73o5xMF4hySxgJ0E67j9rblwfzrVm83uSNVG9N8RE_aOIbCy5M0U3ZTD9k-yLmkdWZvhnHdCc9wGNVKZg8KCNxpSk28HxsXAxuk_ARXwQSvbfJO0iShAvEJHAd3aCSb7AWabnCOm0DX5' },
+      { name: 'Google Gemini', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCBlXazVYhwYeUojn_zMirDndPbVx74Qkd2gAffzsxRaCU8HFROG-NHz_Btue-ob_avRoVa2mj4RIQl8sdXAG5K_XiO_YJzAFqmiLt9XFo6996h1oNOmvDwKM_E4xqgoHWA_L6Iew9iEkxJRhIZUQTGPuUjwOChS2suGuXlJhialFbV1Y75bpO4eMRHLekKqBh2N9WLaYJBThVm5c_pAJBCSrl3vMZW5IboWWpUXJu3xlPLnee_QPzS' },
+      { name: 'Google AI Studio', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA_g-iilIi8Kc297NGo3HwJR_igPR14wOusc0GxwC9yu2LQQESNyk-rLANEpKtyyz3Z4LXIxWOmSDVzt0kcw4yS3n9FDzNi0DcmdaKEd2ZELQVCiDsn3QEMX_5juEsSFIor0RjKfS5qSZ-tsz4WkdcK6hxuGmfdOq0YggQ6gRHQxg5kqGKR3lTMK6t7hlWK58LVDSxKeYVBSiP5hiCc-JAT98nStaI6pPDdBAiAIhlAvguomzm1t9OI' },
+      { name: 'GoHighLevel', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB0vtSjfLURqJ_ir-aTS_P7S16bfO9RAlnPFoQEyMXYHGZN0qeIhyuh4TpxnwOr8mAvggzzNMneG_iaKSPPWI-GEuuHIi2lsqg6zDsEe559-txirMQmpJjxhp-q-fvTd0bmqe7dTZ_dID2UvfubgwKNvD-4zOPLX5MfTzaQKecFL2plbSmQaauiT5X5VGqjnAd-FN_br-_m-5TohniS6cfe_gHsFY7Mbw5TVlhI_Ab0MFyvqzuHOlVl' },
+      { name: 'GitHub', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB9oWiZwtGIByr_FxEjma9Rs1rUGhAWX8UH1vSskFpD2DKMinYRYsGEXw6N5NcQg1QqGgksT2MhNb5WPaQGLYnw9CgJsevt5vp-dOmkIlJufM4I7kdNgDBukczmah7uqKg0spqPd2YvdybqlsJAlEMtzbTvM1QMRNpERodZC9z3bmVECUiSvBHdSBO6bN-InX0CNysaOIO09SL8ZFITHls3gEnZu6DjnFfS7z8ClhW0AOVaJfO4Ldum' },
+      { name: 'Claude', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCmSt_7uvfWGy4NUHjP0lgokiJYLTJijS_8jdZ2ZwJdaswkDhcAwlHr2F42K6wS_C11avUVLGeAtKZz1I3Tq24jpCqMT2AuI9VrMqg9fn8FX2h8uyu1JBmLMKQUN1QmGViHZlLieVux2HHy6sXmi_37JhvASbB4EZPW6oGP8VJ__1lTW8FmgLVjmw3Bj1jyztWZJVA_KEAZymE9O29ztK9fXWS91T7HWbAJ5btXovHc5GBcksD5J_EL' },
+      { name: 'ChatGPT', icon: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBEbG0l1dXYY2vaKyYtmALPIjgyQZpOYrKRFkEFYjtXxbDyrGmc23K07ZM36G27YXW5S3CZg8SDHX37mtrhC1znkPpnXsnuHgtTTlb6er7moeLX1i2fwzRUjxZe_qpVSr0-0iIUozYZhoJBuqualgks9y3Za6xI-ax1MQrwk78Il-FPbnjApS41yoRjYedWeNachuQGXby_klj8IJdRL1JcElz7FH6u3slmsZWierp5jBsPLEtxft0d' }
+    ];
+
+    const expressiveSpring = {
+      type: "spring",
+      stiffness: 320,
+      damping: 24,
+      mass: 0.85
+    };
+
+    const fadeUp = {
+      hidden: { opacity: 0, y: 20, scale: 0.98 },
+      visible: { opacity: 1, y: 0, scale: 1, transition: expressiveSpring }
+    };
+
+    const staggerContainer = {
+      hidden: {},
+      visible: {
+        transition: {
+          staggerChildren: 0.06
+        }
+      }
+    };
+
+    const cardItem = {
+      hidden: { opacity: 0, y: 18, scale: 0.96 },
+      visible: { opacity: 1, y: 0, scale: 1, transition: expressiveSpring }
+    };
+
+    function App() {
+      const modes = ['light', 'dark', 'system'];
+      const [themeMode, setThemeMode] = useState(() => localStorage.getItem('assistifysteve-theme') || 'system');
+
+      // Quiz state
+      const [quizAnswers, setQuizAnswers] = useState({ q1: '', q2: '', q3: '' });
+      const [quizResult, setQuizResult] = useState(null);
+
+      // Contact demo state
+      const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+      const [contactSubmitted, setContactSubmitted] = useState(false);
+
+      useEffect(() => {
+        const root = document.documentElement;
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        const applyTheme = (mode) => {
+          const isDark = mode === 'dark' || (mode === 'system' && mediaQuery.matches);
+          root.classList.toggle('dark', isDark);
+        };
+
+        applyTheme(themeMode);
+        localStorage.setItem('assistifysteve-theme', themeMode);
+
+        const handleChange = () => {
+          if (themeMode === 'system') applyTheme('system');
+        };
+        mediaQuery.addEventListener('change', handleChange);
+        return () => mediaQuery.removeEventListener('change', handleChange);
+      }, [themeMode]);
+
+      const cycleTheme = () => {
+        const nextIndex = (modes.indexOf(themeMode) + 1) % modes.length;
+        setThemeMode(modes[nextIndex]);
+      };
+
+      const themeMeta = {
+        light: { icon: 'light_mode', label: 'Theme: Light', title: 'Theme: Light (click to switch)' },
+        dark: { icon: 'dark_mode', label: 'Theme: Dark', title: 'Theme: Dark (click to switch)' },
+        system: { icon: 'monitor', label: 'Theme: System', title: 'Theme: System (click to switch)' }
+      }[themeMode];
+
+      const handleQuizSubmit = (e) => {
+        e.preventDefault();
+        const counts = { web: 0, it: 0, both: 0 };
+        Object.values(quizAnswers).forEach((val) => {
+          if (counts[val] !== undefined) counts[val]++;
+        });
+
+        let recommendation = 'Both Website Help & IT Support';
+        let description = 'A combined approach fits best—building or updating your web presence while keeping your systems and computers running smoothly.';
+
+        if (counts.web > counts.it && counts.web >= counts.both) {
+          recommendation = 'Website Help';
+          description = 'AI-assisted web development is your best starting point to create or refresh a clean, responsive site.';
+        } else if (counts.it > counts.web && counts.it >= counts.both) {
+          recommendation = 'IT Support';
+          description = 'Day-to-day IT support, network/system management, and computer troubleshooting will give you the most immediate relief.';
+        }
+
+        setQuizResult({
+          title: 'Suggested Fit: ' + recommendation,
+          desc: description
+        });
+      };
+
+      const handleQuizReset = () => {
+        setQuizAnswers({ q1: '', q2: '', q3: '' });
+        setQuizResult(null);
+      };
+
+      const handleContactSubmit = (e) => {
+        e.preventDefault();
+        setContactSubmitted(true);
+        setContactForm({ name: '', email: '', message: '' });
+      };
+
+      return (
+        <React.Fragment>
+          {/* Sticky Floating Circular Pill TopNavBar */}
+          <motion.header
+            initial={{ y: -20, opacity: 0, scale: 0.96 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            transition={expressiveSpring}
+            className="sticky top-4 w-full z-50 px-4 flex justify-center"
+          >
+            <div className="flex justify-between items-center w-full max-w-4xl px-4 py-2 rounded-full bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-md border border-outline-variant/80 dark:border-outline/70 shadow-lg shadow-primary/5 dark:shadow-black/30 transition-colors duration-200">
+              <motion.a
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                transition={expressiveSpring}
+                className="flex items-center gap-3 px-2 py-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href="#top"
+              >
+                <img src={LIGHT_LOGO} alt="AssistifySteve" className="h-7 w-auto object-contain block dark:hidden" />
+                <img src={DARK_LOGO} alt="AssistifySteve" className="h-7 w-auto object-contain hidden dark:block" />
+              </motion.a>
+
+              <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1.5">
+                {[
+                  { href: '#about', label: 'About' },
+                  { href: '#services', label: 'Services' },
+                  { href: '#process', label: 'Process' },
+                  { href: '#toolchain', label: 'Toolchain' },
+                  { href: '#quiz', label: 'Quiz' },
+                  { href: '#contact', label: 'Contact' }
+                ].map((item) => (
+                  <motion.a
+                    key={item.href}
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={expressiveSpring}
+                    className="nav-link font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container dark:hover:bg-on-surface/60 transition-colors duration-200 px-3.5 py-1.5 rounded-full"
+                    href={item.href}
+                  >
+                    {item.label}
+                  </motion.a>
+                ))}
+              </nav>
+
+              <div className="flex items-center">
+                <motion.button
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.92 }}
+                  transition={expressiveSpring}
+                  onClick={cycleTheme}
+                  aria-label={themeMeta.label}
+                  title={themeMeta.title}
+                  id="theme-toggle"
+                  type="button"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline text-on-surface dark:text-inverse-on-surface hover:bg-surface-container-high dark:hover:bg-surface-container-high/20 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary overflow-hidden"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={themeMode}
+                      initial={{ opacity: 0, rotate: -30, scale: 0.7 }}
+                      animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                      exit={{ opacity: 0, rotate: 30, scale: 0.7 }}
+                      transition={{ duration: 0.18 }}
+                      className="material-symbols-outlined text-[20px]"
+                      id="theme-icon"
+                    >
+                      {themeMeta.icon}
+                    </motion.span>
+                  </AnimatePresence>
+                </motion.button>
+              </div>
+            </div>
+          </motion.header>
+
+          <main id="top">
+            {/* Hero Section */}
+            <section className="max-w-7xl mx-auto px-6 py-16 md:py-24">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <motion.div
+                  initial="hidden"
+                  animate="visible"
+                  variants={staggerContainer}
+                  className="lg:col-span-6 space-y-6"
+                >
+                  <motion.div
+                    variants={fadeUp}
+                    className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline shadow-sm"
+                  >
+                    <span className="w-2.5 h-2.5 rounded-full bg-tertiary dark:bg-primary-fixed-dim"></span>
+                    <span className="font-label-sm text-label-sm text-on-surface dark:text-inverse-on-surface">Available for Small Businesses &amp; Solo Providers</span>
+                  </motion.div>
+
+                  <motion.div variants={fadeUp} className="space-y-4">
+                    <p className="font-label-md text-label-md text-primary dark:text-inverse-primary tracking-wide">Virtual Assistant, Vibe Coder &amp; AI Web Developer</p>
+                    <h1 className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg tracking-tight text-on-surface dark:text-inverse-on-surface">
+                      <img src={LIGHT_LOGO} alt="AssistifySteve" className="h-[72px] md:h-[84px] w-auto object-contain block dark:hidden" />
+                      <img src={DARK_LOGO} alt="AssistifySteve" className="h-[72px] md:h-[84px] w-auto object-contain hidden dark:block" />
+                    </h1>
+                    <p className="font-headline-sm text-headline-sm tracking-tight text-on-surface-variant dark:text-surface-variant">
+                      Simplify. Organize. Automate. Assistified.
+                    </p>
+                  </motion.div>
+
+                  <motion.p variants={fadeUp} className="font-body-lg text-body-lg text-on-surface-variant dark:text-surface-variant max-w-xl">
+                    Practical, dependable AI-assisted web development and day-to-day IT support tailored for small businesses and solo providers who need their digital tools to just work.
+                  </motion.p>
+
+                  <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4 pt-2">
+                    <motion.a
+                      whileHover={{ scale: 1.04, y: -2 }}
+                      whileTap={{ scale: 0.96 }}
+                      transition={expressiveSpring}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container shadow-md shadow-primary/15 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      href="#services"
+                    >
+                      <span>Explore Services</span>
+                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </motion.a>
+                    <motion.a
+                      whileHover={{ scale: 1.04, y: -2 }}
+                      whileTap={{ scale: 0.96 }}
+                      transition={expressiveSpring}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline text-on-surface dark:text-inverse-on-surface font-label-md text-label-md hover:bg-secondary-container dark:hover:bg-surface-container-high/20 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      href="#contact"
+                    >
+                      <span>Get in Touch</span>
+                    </motion.a>
+                  </motion.div>
+                </motion.div>
+
+                {/* Clean Browser/Code-Window & Connected-Workflow Visual */}
+                <motion.div
+                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ ...expressiveSpring, delay: 0.12 }}
+                  className="lg:col-span-6"
+                >
+                  <div className="rounded-[28px] bg-surface-container-lowest dark:bg-on-surface border border-outline-variant dark:border-outline shadow-lg shadow-primary/5 dark:shadow-black/30 overflow-hidden">
+                    {/* Window Chrome */}
+                    <div className="h-11 px-5 flex items-center justify-between border-b border-outline-variant dark:border-outline bg-surface-container-low dark:bg-inverse-surface">
+                      <div className="flex items-center gap-2">
+                        <span className="w-3 h-3 rounded-full bg-outline-variant dark:bg-outline"></span>
+                        <span className="w-3 h-3 rounded-full bg-outline-variant dark:bg-outline"></span>
+                        <span className="w-3 h-3 rounded-full bg-outline-variant dark:bg-outline"></span>
+                      </div>
+                      <span className="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant">assistifysteve.webvi.be</span>
+                      <span className="w-8"></span>
+                    </div>
+
+                    {/* Window Body: Connected Workflow */}
+                    <div className="p-6 md:p-8 space-y-6">
+                      <div className="flex items-center justify-between">
+                        <span className="font-label-sm text-label-sm text-primary dark:text-inverse-primary uppercase tracking-wider">Operational Flow</span>
+                        <span className="px-3 py-1 rounded-full bg-secondary-container dark:bg-inverse-surface text-on-secondary-fixed dark:text-inverse-on-surface font-label-sm text-label-sm">AI + IT</span>
+                      </div>
+
+                      <motion.div
+                        variants={staggerContainer}
+                        initial="hidden"
+                        animate="visible"
+                        className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center"
+                      >
+                        {[
+                          { icon: 'web', title: 'Web & UI', desc: 'Clean, responsive pages' },
+                          { icon: 'code', title: 'Vibe Coding', desc: 'AI-assisted iteration' },
+                          { icon: 'build', title: 'IT Support', desc: 'Systems & hardware' }
+                        ].map((node) => (
+                          <motion.div
+                            key={node.title}
+                            variants={cardItem}
+                            whileHover={{ y: -4, scale: 1.02 }}
+                            transition={expressiveSpring}
+                            className="p-4 rounded-3xl bg-surface-container-low dark:bg-inverse-surface border border-outline-variant dark:border-outline space-y-2"
+                          >
+                            <span className="material-symbols-outlined text-primary dark:text-inverse-primary">{node.icon}</span>
+                            <p className="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface">{node.title}</p>
+                            <p className="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">{node.desc}</p>
+                          </motion.div>
+                        ))}
+                      </motion.div>
+
+                      <motion.div
+                        whileHover={{ scale: 1.015 }}
+                        transition={expressiveSpring}
+                        className="p-4 rounded-3xl bg-surface-container dark:bg-inverse-surface border border-outline-variant dark:border-outline flex items-center justify-between gap-4"
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="material-symbols-outlined text-primary dark:text-inverse-primary">terminal</span>
+                          <div>
+                            <p className="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface">Ready for your next step</p>
+                            <p className="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">Websites, workflows, and everyday tech troubleshooting</p>
+                          </div>
+                        </div>
+                        <a className="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest dark:bg-on-surface font-label-sm text-label-sm text-primary dark:text-inverse-primary hover:underline" href="#quiz">Take Quiz →</a>
+                      </motion.div>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </section>
+
+            {/* About Section */}
+            <motion.section
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeUp}
+              className="max-w-7xl mx-auto px-6 py-16 border-t border-outline-variant dark:border-outline"
+              id="about"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div className="lg:col-span-5 space-y-4">
+                  <span className="inline-block px-3.5 py-1 rounded-full bg-surface-container dark:bg-on-surface font-label-sm text-label-sm text-primary dark:text-inverse-primary uppercase tracking-wider">About</span>
+                  <h2 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg tracking-tight text-on-surface dark:text-inverse-on-surface">
+                    Practical tech support meets modern AI web building.
+                  </h2>
+                </div>
+                <div className="lg:col-span-7 space-y-5">
+                  <p className="font-body-lg text-body-lg text-on-surface-variant dark:text-surface-variant">
+                    Stephen is a Virtual Assistant, Vibe Coder, and AI Web Developer focused on helping small businesses and solo providers keep their digital presence and daily operations running smoothly.
+                  </p>
+                  <p className="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">
+                    With a hands-on background in managing networks and systems, repairing computers, troubleshooting technical issues, and handling day-to-day IT operations, AssistifySteve bridges the gap between reliable infrastructure and clean, modern web experiences.
+                  </p>
+                </div>
+              </div>
+            </motion.section>
+
+            {/* Services Section */}
+            <motion.section
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={staggerContainer}
+              className="max-w-7xl mx-auto px-6 py-16 border-t border-outline-variant dark:border-outline"
+              id="services"
+            >
+              <motion.div variants={fadeUp} className="space-y-4 mb-10">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-surface-container dark:bg-on-surface font-label-sm text-label-sm text-primary dark:text-inverse-primary uppercase tracking-wider">Services</span>
+                <h2 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg tracking-tight text-on-surface dark:text-inverse-on-surface">
+                  Focused support for small teams &amp; solo providers
+                </h2>
+              </motion.div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* Service 1 */}
+                <motion.div
+                  variants={cardItem}
+                  whileHover={{ y: -5, scale: 1.01 }}
+                  transition={expressiveSpring}
+                  className="p-7 rounded-[28px] bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline hover:border-primary transition-colors duration-200 space-y-4"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-surface-container-high dark:bg-inverse-surface flex items-center justify-center text-primary dark:text-inverse-primary">
+                    <span className="material-symbols-outlined">language</span>
+                  </div>
+                  <h3 className="font-headline-sm text-headline-sm tracking-tight text-on-surface dark:text-inverse-on-surface">AI-Assisted Web Development</h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">
+                    Clean, responsive websites and landing pages built with AI-assisted coding workflows so you can launch and update your online presence efficiently.
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <span className="px-3 py-1 rounded-full bg-secondary-container dark:bg-inverse-surface text-on-secondary-fixed dark:text-inverse-on-surface font-label-sm text-label-sm">Responsive UI</span>
+                    <span className="px-3 py-1 rounded-full bg-secondary-container dark:bg-inverse-surface text-on-secondary-fixed dark:text-inverse-on-surface font-label-sm text-label-sm">Vibe Coding</span>
+                  </div>
+                </motion.div>
+
+                {/* Service 2 */}
+                <motion.div
+                  variants={cardItem}
+                  whileHover={{ y: -5, scale: 1.01 }}
+                  transition={expressiveSpring}
+                  className="p-7 rounded-[28px] bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline hover:border-primary transition-colors duration-200 space-y-4"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-surface-container-high dark:bg-inverse-surface flex items-center justify-center text-primary dark:text-inverse-primary">
+                    <span className="material-symbols-outlined">router</span>
+                  </div>
+                  <h3 className="font-headline-sm text-headline-sm tracking-tight text-on-surface dark:text-inverse-on-surface">Network &amp; System Support</h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">
+                    Day-to-day management of networks and systems, keeping your essential business tools organized, connected, and dependable.
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <span className="px-3 py-1 rounded-full bg-secondary-container dark:bg-inverse-surface text-on-secondary-fixed dark:text-inverse-on-surface font-label-sm text-label-sm">IT Operations</span>
+                    <span className="px-3 py-1 rounded-full bg-secondary-container dark:bg-inverse-surface text-on-secondary-fixed dark:text-inverse-on-surface font-label-sm text-label-sm">Systems</span>
+                  </div>
+                </motion.div>
+
+                {/* Service 3 */}
+                <motion.div
+                  variants={cardItem}
+                  whileHover={{ y: -5, scale: 1.01 }}
+                  transition={expressiveSpring}
+                  className="p-7 rounded-[28px] bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline hover:border-primary transition-colors duration-200 space-y-4 md:col-span-2 lg:col-span-1"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-surface-container-high dark:bg-inverse-surface flex items-center justify-center text-primary dark:text-inverse-primary">
+                    <span className="material-symbols-outlined">computer</span>
+                  </div>
+                  <h3 className="font-headline-sm text-headline-sm tracking-tight text-on-surface dark:text-inverse-on-surface">Computer Repair &amp; Troubleshooting</h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">
+                    Practical diagnostics, computer repair, and step-by-step troubleshooting to resolve hardware or software hiccups without the guesswork.
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <span className="px-3 py-1 rounded-full bg-secondary-container dark:bg-inverse-surface text-on-secondary-fixed dark:text-inverse-on-surface font-label-sm text-label-sm">Diagnostics</span>
+                    <span className="px-3 py-1 rounded-full bg-secondary-container dark:bg-inverse-surface text-on-secondary-fixed dark:text-inverse-on-surface font-label-sm text-label-sm">Hardware</span>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.section>
+
+            {/* Timeline / Process Section */}
+            <motion.section
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={staggerContainer}
+              className="max-w-7xl mx-auto px-6 py-16 border-t border-outline-variant dark:border-outline"
+              id="process"
+            >
+              <motion.div variants={fadeUp} className="space-y-4 mb-10">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-surface-container dark:bg-on-surface font-label-sm text-label-sm text-primary dark:text-inverse-primary uppercase tracking-wider">Process</span>
+                <h2 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg tracking-tight text-on-surface dark:text-inverse-on-surface">
+                  How we can work together
+                </h2>
+              </motion.div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  { num: '01', title: 'Discuss', desc: 'Share what you need—whether it is a new website, an update, or IT troubleshooting.' },
+                  { num: '02', title: 'Plan', desc: 'Outline a straightforward approach that fits your workflow and priorities.' },
+                  { num: '03', title: 'Build or Support', desc: 'Execute the web build or resolve the system and computer support tasks.' },
+                  { num: '04', title: 'Handoff', desc: 'Deliver clean, organized results with clear notes so you stay in control.' }
+                ].map((step) => (
+                  <motion.div
+                    key={step.num}
+                    variants={cardItem}
+                    whileHover={{ y: -4, scale: 1.01 }}
+                    transition={expressiveSpring}
+                    className="p-6 rounded-[28px] bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline space-y-3"
+                  >
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-surface-container-high dark:bg-inverse-surface font-label-sm text-label-sm text-primary dark:text-inverse-primary">{step.num}</span>
+                    <h3 className="font-headline-sm text-headline-sm tracking-tight text-on-surface dark:text-inverse-on-surface">{step.title}</h3>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+                      {step.desc}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.section>
+
+            {/* Toolchain Section */}
+            <motion.section
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={staggerContainer}
+              className="max-w-7xl mx-auto px-6 py-16 border-t border-outline-variant dark:border-outline"
+              id="toolchain"
+            >
+              <motion.div variants={fadeUp} className="space-y-4 mb-10">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-surface-container dark:bg-on-surface font-label-sm text-label-sm text-primary dark:text-inverse-primary uppercase tracking-wider">Toolchain</span>
+                <h2 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg tracking-tight text-on-surface dark:text-inverse-on-surface">
+                  Capability areas
+                </h2>
+              </motion.div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  { icon: 'web', title: 'Web', desc: 'Frontend layout, responsive design, and site structure.' },
+                  { icon: 'auto_awesome', title: 'AI-Assisted Coding', desc: 'Rapid prototyping, vibe coding, and iterative refinement.' },
+                  { icon: 'settings', title: 'IT Support', desc: 'Network management, system operations, and hardware repair.' }
+                ].map((tool) => (
+                  <motion.div
+                    key={tool.title}
+                    variants={cardItem}
+                    whileHover={{ y: -4, scale: 1.01 }}
+                    transition={expressiveSpring}
+                    className="p-6 rounded-[28px] bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline space-y-4"
+                  >
+                    <div className="flex items-center gap-2.5 text-primary dark:text-inverse-primary">
+                      <span className="material-symbols-outlined">{tool.icon}</span>
+                      <h3 className="font-headline-sm text-headline-sm tracking-tight text-on-surface dark:text-inverse-on-surface">{tool.title}</h3>
+                    </div>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+                      {tool.desc}
+                    </p>
+                    <div className="p-3.5 rounded-2xl bg-surface-container-lowest dark:bg-inverse-surface border border-dashed border-outline-variant dark:border-outline font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant">
+                      [ADD TOOLS]
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.section>
+
+            {/* Tools I Work With Section */}
+            <motion.section
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              variants={staggerContainer}
+              className="max-w-7xl mx-auto px-6 py-16 border-t border-outline-variant dark:border-outline"
+              id="tools"
+            >
+              <motion.div variants={fadeUp} className="space-y-4 mb-10">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-surface-container dark:bg-on-surface font-label-sm text-label-sm text-primary dark:text-inverse-primary uppercase tracking-wider">TOOLS &amp; PLATFORMS</span>
+                <h2 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg tracking-tight text-on-surface dark:text-inverse-on-surface">
+                  Tools I Work With
+                </h2>
+              </motion.div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-4">
+                {TOOLS.map((tool) => (
+                  <motion.div
+                    key={tool.name}
+                    variants={cardItem}
+                    whileHover={{ y: -4, scale: 1.04 }}
+                    transition={expressiveSpring}
+                    className="p-4 rounded-3xl bg-surface-container-lowest dark:bg-on-surface border border-outline-variant dark:border-outline hover:border-primary transition-colors duration-200 flex flex-col items-center justify-center text-center gap-3 shadow-sm"
+                  >
+                    <div className="w-10 h-10 flex items-center justify-center">
+                      <img src={tool.icon} alt={tool.name} className="w-9 h-9 object-contain" />
+                    </div>
+                    <span className="font-label-sm text-label-sm text-on-surface dark:text-inverse-on-surface">{tool.name}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.section>
+
+            {/* Client-fit Quiz Section */}
+            <motion.section
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={fadeUp}
+              className="max-w-7xl mx-auto px-6 py-16 border-t border-outline-variant dark:border-outline"
+              id="quiz"
+            >
+              <div className="max-w-3xl mx-auto">
+                <div className="space-y-4 mb-8 text-center">
+                  <span className="inline-block px-3.5 py-1 rounded-full bg-surface-container dark:bg-on-surface font-label-sm text-label-sm text-primary dark:text-inverse-primary uppercase tracking-wider">Client-Fit Quiz</span>
+                  <h2 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg tracking-tight text-on-surface dark:text-inverse-on-surface">
+                    What kind of help do you need?
+                  </h2>
+                  <p className="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">
+                    Answer 3 quick questions in your browser. Nothing is stored or transmitted.
+                  </p>
+                </div>
+
+                <form
+                  onSubmit={handleQuizSubmit}
+                  className="p-6 md:p-8 rounded-[28px] bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline space-y-6"
+                  id="fit-quiz-form"
+                >
+                  {[
+                    {
+                      name: 'q1',
+                      legend: '1. What is your main priority right now?',
+                      options: [
+                        { value: 'web', label: 'Launching or updating a website' },
+                        { value: 'it', label: 'Fixing tech or system issues' },
+                        { value: 'both', label: 'A mix of both' }
+                      ]
+                    },
+                    {
+                      name: 'q2',
+                      legend: '2. Which area feels most urgent?',
+                      options: [
+                        { value: 'web', label: 'Online presence & pages' },
+                        { value: 'it', label: 'Computers & networks' },
+                        { value: 'both', label: 'Everything needs organizing' }
+                      ]
+                    },
+                    {
+                      name: 'q3',
+                      legend: '3. How do you prefer to work?',
+                      options: [
+                        { value: 'web', label: 'Focused web build' },
+                        { value: 'it', label: 'Ongoing IT troubleshooting' },
+                        { value: 'both', label: 'Flexible web + IT support' }
+                      ]
+                    }
+                  ].map((q) => (
+                    <fieldset key={q.name} className="space-y-3">
+                      <legend className="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface">{q.legend}</legend>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        {q.options.map((opt) => (
+                          <motion.label
+                            key={opt.value}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            transition={expressiveSpring}
+                            className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline cursor-pointer hover:bg-surface-container dark:hover:bg-inverse-surface/80"
+                          >
+                            <input
+                              className="text-primary focus:ring-primary"
+                              name={q.name}
+                              required
+                              type="radio"
+                              value={opt.value}
+                              checked={quizAnswers[q.name] === opt.value}
+                              onChange={(e) => setQuizAnswers({ ...quizAnswers, [q.name]: e.target.value })}
+                            />
+                            <span className="font-body-sm text-body-sm">{opt.label}</span>
+                          </motion.label>
+                        ))}
+                      </div>
+                    </fieldset>
+                  ))}
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <motion.button
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={expressiveSpring}
+                      className="px-6 py-3 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container shadow-md shadow-primary/15 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      type="submit"
+                    >
+                      See Recommendation
+                    </motion.button>
+                    <motion.button
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={expressiveSpring}
+                      onClick={handleQuizReset}
+                      className="px-5 py-3 rounded-full bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline text-on-surface dark:text-inverse-on-surface font-label-md text-label-md hover:bg-secondary-container transition-colors duration-200"
+                      id="quiz-reset"
+                      type="button"
+                    >
+                      Reset
+                    </motion.button>
+                  </div>
+
+                  <AnimatePresence>
+                    {quizResult && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                        transition={expressiveSpring}
+                        aria-live="polite"
+                        className="p-5 rounded-3xl bg-surface-container dark:bg-inverse-surface border border-primary/30 space-y-1"
+                        id="quiz-result"
+                      >
+                        <p className="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary" id="quiz-result-title">{quizResult.title}</p>
+                        <p className="font-body-sm text-body-sm text-on-surface dark:text-inverse-on-surface" id="quiz-result-desc">{quizResult.desc}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </form>
+              </div>
+            </motion.section>
+
+            {/* Contact Panel */}
+            <motion.section
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={fadeUp}
+              className="max-w-7xl mx-auto px-6 py-16 border-t border-outline-variant dark:border-outline"
+              id="contact"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div className="lg:col-span-5 space-y-6">
+                  <div className="space-y-4">
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-surface-container dark:bg-on-surface font-label-sm text-label-sm text-primary dark:text-inverse-primary uppercase tracking-wider">Contact</span>
+                    <h2 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg tracking-tight text-on-surface dark:text-inverse-on-surface">
+                      Let's connect
+                    </h2>
+                    <p className="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">
+                      Reach out directly via email or explore the websites below.
+                    </p>
+                  </div>
+
+                  <div className="space-y-4">
+                    <motion.div
+                      whileHover={{ y: -3, scale: 1.01 }}
+                      transition={expressiveSpring}
+                      className="p-5 rounded-3xl bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline space-y-2"
+                    >
+                      <p className="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant">Work Emails</p>
+                      <div className="space-y-1">
+                        <a className="block font-body-md text-body-md text-primary dark:text-inverse-primary hover:underline" href="mailto:steve@webvi.be">steve@webvi.be</a>
+                        <a className="block font-body-md text-body-md text-primary dark:text-inverse-primary hover:underline" href="mailto:pascua.stephen.va@gmail.com">pascua.stephen.va@gmail.com</a>
+                      </div>
+                    </motion.div>
+
+                    <motion.div
+                      whileHover={{ y: -3, scale: 1.01 }}
+                      transition={expressiveSpring}
+                      className="p-5 rounded-3xl bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline space-y-2"
+                    >
+                      <p className="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant">Websites</p>
+                      <div className="space-y-1">
+                        <a className="block font-body-md text-body-md text-primary dark:text-inverse-primary hover:underline" href="https://webvi.be" rel="noopener noreferrer" target="_blank">webvi.be</a>
+                        <a className="block font-body-md text-body-md text-primary dark:text-inverse-primary hover:underline" href="https://assistifysteve.webvi.be" rel="noopener noreferrer" target="_blank">assistifysteve.webvi.be</a>
+                      </div>
+                    </motion.div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7">
+                  <form
+                    onSubmit={handleContactSubmit}
+                    className="p-6 md:p-8 rounded-[28px] bg-surface-container-low dark:bg-on-surface border border-outline-variant dark:border-outline space-y-5"
+                    id="demo-contact-form"
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <h3 className="font-headline-sm text-headline-sm tracking-tight text-on-surface dark:text-inverse-on-surface">Send a Message</h3>
+                      <span className="px-3 py-1 rounded-full bg-secondary-container dark:bg-inverse-surface text-on-secondary-fixed dark:text-inverse-on-surface font-label-sm text-label-sm">Demo Interaction</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="block font-label-md text-label-md text-on-surface dark:text-inverse-on-surface" htmlFor="contact-name">Name</label>
+                        <input
+                          className="w-full rounded-2xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface px-4 py-2.5 font-body-md text-body-md text-on-surface dark:text-inverse-on-surface focus:border-primary focus:ring-2 focus:ring-primary"
+                          id="contact-name"
+                          placeholder="Your name"
+                          required
+                          type="text"
+                          value={contactForm.name}
+                          onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block font-label-md text-label-md text-on-surface dark:text-inverse-on-surface" htmlFor="contact-email">Email</label>
+                        <input
+                          className="w-full rounded-2xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface px-4 py-2.5 font-body-md text-body-md text-on-surface dark:text-inverse-on-surface focus:border-primary focus:ring-2 focus:ring-primary"
+                          id="contact-email"
+                          placeholder="you@example.com"
+                          required
+                          type="email"
+                          value={contactForm.email}
+                          onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="block font-label-md text-label-md text-on-surface dark:text-inverse-on-surface" htmlFor="contact-message">Message</label>
+                      <textarea
+                        className="w-full rounded-2xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface px-4 py-2.5 font-body-md text-body-md text-on-surface dark:text-inverse-on-surface focus:border-primary focus:ring-2 focus:ring-primary"
+                        id="contact-message"
+                        placeholder="Tell me about your website or IT support needs..."
+                        required
+                        rows="4"
+                        value={contactForm.message}
+                        onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                      ></textarea>
+                    </div>
+
+                    <motion.button
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={expressiveSpring}
+                      className="px-6 py-3 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container shadow-md shadow-primary/15 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      type="submit"
+                    >
+                      Submit Demo Message
+                    </motion.button>
+
+                    <AnimatePresence>
+                      {contactSubmitted && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                          transition={expressiveSpring}
+                          aria-live="polite"
+                          className="p-4 rounded-3xl bg-surface-container dark:bg-inverse-surface border border-primary/30 font-body-sm text-body-sm text-on-surface dark:text-inverse-on-surface"
+                          id="contact-demo-status"
+                        >
+                          Demo confirmation: Your message preview was recorded locally in this browser. No data was sent or stored. Please use <a className="text-primary dark:text-inverse-primary underline" href="mailto:steve@webvi.be">steve@webvi.be</a> for real inquiries.
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </form>
+                </div>
+              </div>
+            </motion.section>
+          </main>
+
+          {/* Footer */}
+          <footer className="w-full bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline transition-colors duration-200">
+            <div className="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-6 py-8 gap-4">
+              <div className="text-center md:text-left space-y-1">
+                <p className="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-inverse-on-surface">
+                  <img src={LIGHT_LOGO} alt="AssistifySteve" className="h-7 w-auto object-contain mx-auto md:mx-0 block dark:hidden" />
+                  <img src={DARK_LOGO} alt="AssistifySteve" className="h-7 w-auto object-contain mx-auto md:mx-0 hidden dark:block" />
+                </p>
+                <p className="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+                  Simplify. Organize. Automate. Assistified.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-6">
+                <a className="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#about">About</a>
+                <a className="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#services">Services</a>
+                <a className="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#contact">Contact</a>
+                <a className="font-label-md text-label-md text-primary dark:text-inverse-primary hover:underline" href="https://webvi.be" rel="noopener noreferrer" target="_blank">webvi.be</a>
+                <a className="font-label-md text-label-md text-primary dark:text-inverse-primary hover:underline" href="https://assistifysteve.webvi.be" rel="noopener noreferrer" target="_blank">assistifysteve.webvi.be</a>
+              </div>
+              <p className="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+                © 2025 AssistifySteve. All rights reserved.
+              </p>
+            </div>
+          </footer>
+        </React.Fragment>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body></html>

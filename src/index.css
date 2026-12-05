@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #F7F9FC;
+  --text: #17212F;
+  --primary: #5980B1;
+  --primary-hover: #496D9B;
+  --primary-fg: #FFFFFF;
+  --ice-highlight: #DFE5EC;
+  --surface: #FFFFFF;
+  --surface-tonal: #EFF4FA;
+  --surface-elevated: #E6EDF6;
+  --border: #D8DEE7;
+  --muted-text: #5F6B7A;
+  --availability: #168A5B;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0A0A0A;
+  --text: #F5F5F5;
+  --primary: #5980B1;
+  --primary-hover: #6C93C4;
+  --primary-fg: #FFFFFF;
+  --ice-highlight: #DFE5EC;
+  --surface: #141414;
+  --surface-tonal: #1A1D23;
+  --surface-elevated: #20242C;
+  --border: #24262B;
+  --muted-text: #878787;
+  --availability: #34D399;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

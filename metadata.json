@@ -1,0 +1,6 @@
+{
+  "name": "AssistifySteve",
+  "description": "Virtual Assistant, Vibe Coder, and AI Web Developer brand focused on AI-Assisted Web Development and day-to-day IT support for small businesses and solo providers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
